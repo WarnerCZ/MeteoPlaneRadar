@@ -377,13 +377,14 @@
 // the screen arrives switched off. In the order it follows the 3D print.
 #define SCREEN_FX_I       8
 #define SCREEN_CRYPTO_I   9      // 0.9.7, bit 9 = bit 1 of "scrM2": off too
-#define SCREEN_N          10
+#define SCREEN_FLIGHTS_I  10
+#define SCREEN_N          11
 // The order of the long press, the dots and the automatic cycling. Indices
 // are what NVS stores, so they never move; this table is what the user sees.
 #define SCREEN_ORDER_INIT { SCREEN_CLOCK_I, SCREEN_PLANES_I, SCREEN_METEO_I, \
                             SCREEN_FORECAST_I, SCREEN_PRICE_I, SCREEN_MIX_I, \
                             SCREEN_PRINT_I, SCREEN_FX_I, SCREEN_CRYPTO_I, \
-                            SCREEN_SETTINGS_I }
+                            SCREEN_FLIGHTS_I, SCREEN_SETTINGS_I }
 
 // Automatic screen cycling: 0 = off, otherwise SECONDS between switches (it was
 // minutes up to 0.6.0 - see Settings.h).

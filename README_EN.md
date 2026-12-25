@@ -32,6 +32,7 @@ The device starts in Czech. Either way below works and survives a restart:
 | --- | --- | --- |
 | **Clock** | time, date, week number, name day (CZ/SK), weather with wind and its direction, seconds ring | Open-Meteo |
 | **Aircraft** | aircraft around you with an icon by type, airports, military aircraft marked, flight detail with route and full type name | adsb.fi, adsb.lol, adsbdb |
+| **Flight board** | arrivals and departures at LKPR, 1–8 rows in each section | Prague Airport |
 | **Weather radar** | animated precipitation | CHMI, CHMI masked or RainViewer |
 | **Forecast** | now, +3 h, +6 h, today, tomorrow and further days, air quality and pollen | Open-Meteo |
 | **Electricity price** | spot price on a 24-hour dial, today and tomorrow | OTE via spotovaelektrina.cz |
@@ -50,6 +51,9 @@ Both energy screens are off by default (switch them on in the browser), and
 while they are off the device does not download their data. The price shown is
 the **exchange price**, not what you pay. Your own margin and VAT can be added
 on the Energy tab. The price screen covers the Czech market only.
+
+The Flight board is also off by default. Its tab lets you choose 1–8 rows per
+section (5 by default); each direction refreshes about once a minute.
 
 ## Hardware
 
@@ -99,8 +103,8 @@ if you don't use it, the device restarts by itself 2 minutes after the last
 such change. Only WiFi, the saved networks, the printer details, the CoinGecko
 key and the admin password have buttons of their own.
 
-**Each screen has its own tab** (Clock, Aircraft, Weather radar, Energy,
-Printer, Rates & Crypto), visible only while the screen is on. The exceptions
+**Each screen has its own tab** (Clock, Aircraft, Flight board, Weather radar,
+Energy, Printer, Rates & Crypto), visible only while the screen is on. The exceptions
 are features that work with their screen off: aircraft nearby, radar only for
 storms and the printer watch. The Display tab holds what applies to the whole
 display: brightness, night mode, display off at night and the typeface.
@@ -370,6 +374,8 @@ Net.*                 shared HTTPS download
 Forecast.*            Open-Meteo: forecast, sun, air quality
 Energy.*              spot electricity price and generation mix
 ADSB.* Route.*        aircraft from adsb.fi and their routes
+FlightBoard.*         arrivals and departures from Prague Airport
+ScreenFlights.*       the LKPR flight-board screen
 PlaneInfo.h           country of registration and operator for notifications
 Notify.*              phone notifications (ntfy)
 Buzzer.*              buzzer beeps
@@ -412,6 +418,7 @@ also on the web status page.
 For personal non-commercial use only; respect the providers' terms.
 
 **Aircraft, registration and type:** [adsb.fi](https://adsb.fi) · **routes:** [adsb.lol](https://adsb.lol), [adsbdb](https://www.adsbdb.com) ·
+**arrivals and departures:** [Prague Airport](https://www.prg.aero) ·
 **precipitation Czechia:** [CHMI](https://opendata.chmi.cz) ·
 **precipitation world:** [RainViewer](https://www.rainviewer.com) ·
 **weather, air quality, geocoding:** [Open-Meteo](https://open-meteo.com) ·

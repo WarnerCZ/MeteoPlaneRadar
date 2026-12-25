@@ -24,6 +24,7 @@
 //    - 3D print     progress on PrusaLink, Moonraker (Klipper) or OctoPrint
 //    - Rates        up to 6 currencies in the home currency
 //    - Crypto       up to 6 coins in the home currency
+//    - Flights      arrivals and departures at Prague Airport
 //    - Settings     brightness, units, language, the web address
 //  The price, generation, 3D print, rates and crypto screens are off until
 //  switched on in the web UI.
@@ -71,6 +72,7 @@
 //    - Generation:    ENTSO-E via https://api.energy-charts.info (Fraunhofer ISE)
 //    - Exchange rates: CNB, https://www.cnb.cz, and ECB, https://data.ecb.europa.eu
 //    - Coins:         CoinGecko, https://www.coingecko.com
+//    - Flights:       Prague Airport, https://www.prg.aero
 //    - Location:      ip-api.com (once, when none is stored)
 //    - New firmware:  GitHub releases (a notice only, nothing installs itself)
 //    - Map:           Natural Earth (public domain), GeoNames (CC BY 4.0),
@@ -138,6 +140,7 @@
 #include "Fx.h"
 #include "ScreenCrypto.h" // 0.9.7
 #include "Crypto.h"
+#include "ScreenFlights.h"
 #include "ADSB.h"
 
 // gfx = single off-screen canvas in PSRAM. Everything is drawn here, then
@@ -436,6 +439,7 @@ static void drawActive() {
     case SCREEN_PRINT_I:    ScreenPrint_Draw();    break;
     case SCREEN_FX_I:       ScreenFx_Draw();       break;
     case SCREEN_CRYPTO_I:   ScreenCrypto_Draw();   break;
+    case SCREEN_FLIGHTS_I:  ScreenFlights_Draw();  break;
   }
   drawScreenDots();
   gfx->flush();    // hand the framebuffer over; Canvas16 switches to the other
@@ -456,6 +460,7 @@ static void enterActive() {
     case SCREEN_PRINT_I:    ScreenPrint_Enter();    break;
     case SCREEN_FX_I:       ScreenFx_Enter();       break;
     case SCREEN_CRYPTO_I:   ScreenCrypto_Enter();   break;
+    case SCREEN_FLIGHTS_I:  ScreenFlights_Enter();  break;
   }
   drawActive();
 }
@@ -499,6 +504,7 @@ static bool activeTick() {
     case SCREEN_PRINT_I:    return ScreenPrint_Tick();
     case SCREEN_FX_I:       return ScreenFx_Tick();
     case SCREEN_CRYPTO_I:   return ScreenCrypto_Tick();
+    case SCREEN_FLIGHTS_I:  return ScreenFlights_Tick();
   }
   return false;
 }

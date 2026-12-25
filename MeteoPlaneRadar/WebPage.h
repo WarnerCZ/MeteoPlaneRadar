@@ -116,6 +116,7 @@ td:first-child{color:var(--mut);width:50%}
   <button data-tab="tLook"   data-i18n="tabLook">Displej</button>
   <button data-tab="tClock"  data-i18n="tabClock">Hodiny</button>
   <button data-tab="tPlanes" data-i18n="tabPlanes">Letadla</button>
+  <button data-tab="tFlights" data-i18n="tabFlights">Letový řád</button>
   <button data-tab="tMeteo"  data-i18n="tabMeteo">Meteoradar</button>
   <button data-tab="tEnergy" data-i18n="tabEnergy">Energie</button>
   <button data-tab="tPrint"  data-i18n="tabPrint">Tiskárna</button>
@@ -200,6 +201,7 @@ td:first-child{color:var(--mut);width:50%}
       <label class="chk"><input type="checkbox" id="sPrint"><span data-i18n="scrPrint">3D tisk</span></label>
       <label class="chk"><input type="checkbox" id="sFx"><span data-i18n="scrFx">Kurzy měn</span></label>
       <label class="chk"><input type="checkbox" id="sCrypto"><span data-i18n="scrCrypto">Kryptoměny</span></label>
+      <label class="chk"><input type="checkbox" id="sFlights"><span data-i18n="scrFlights">Přílety a odlety</span></label>
     </div>
     <p class="hint" data-i18n="scrHint"></p>
     <p class="hint" data-i18n="restartHint"></p>
@@ -373,6 +375,20 @@ td:first-child{color:var(--mut);width:50%}
     <p class="hint" data-i18n="iconIntro"></p>
     <div id="iconLegend" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:10px"></div>
     <p class="hint" data-i18n="iconCredit"></p>
+  </div>
+</section>
+
+<!-- ================= PŘÍLETY A ODLETY ================= -->
+<section id="tFlights" class="tab hide">
+  <div class="card">
+    <h2 data-i18n="flightsHdr">Přílety a odlety</h2>
+    <div class="row"><label data-i18n="flightsRows">Počet řádků v každé sekci</label>
+      <select id="flightsRows">
+        <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        <option value="7">7</option><option value="8">8</option>
+      </select></div>
+    <p class="hint" data-i18n="flightsRowsHint">Na kulatý displej se vejde nejvýše 8 příletů a 8 odletů. Obrazovka se obnovuje přibližně každou minutu.</p>
   </div>
 </section>
 
@@ -779,6 +795,7 @@ const D={
   crIntro:"Obrazovka Kryptoměny ukazuje cenu vybraných mincí ve stejné domácí měně jako kurzy (nahoře na této záložce) a šipkou změnu za 24 hodin. Ve výchozím stavu je vypnutá, zapnete ji na záložce Obrazovky.",
   crKeyHint:"Bez klíče CoinGecko povoluje zhruba 5 dotazů za minutu na IP adresu, zařízení se ptá jednou za 10 minut. Klíč (bezplatný Demo) pomůže, jen když je za stejnou IP víc zařízení. Klíč se do exportu nastavení neukládá.",
   crSrcHint:"Zdroj: CoinGecko, průměr z burz – orientační cena, ne cena konkrétního nákupu. Když CoinGecko neodpovídá, zkouší to zařízení znovu za 2, 4, 8, 16 a pak každých 30 minut; čas nahoře zoranžoví, když data nejsou čerstvá, a po 6 hodinách zešednou i ceny.",
+  tabFlights:"Letový řád",scrFlights:"Přílety a odlety",flightsHdr:"Přílety a odlety",flightsRows:"Počet řádků v každé sekci",flightsRowsHint:"Na kulatý displej se vejde nejvýše 8 příletů a 8 odletů. Obrazovka se obnovuje přibližně každou minutu.",
   tabFx:"Kurzy & Krypto",scrFx:"Kurzy měn",fxHdr:"Kurzy měn",fxHome:"Domácí měna",fxAuto:"Automaticky",fxList:"Zobrazované měny",fxDefault:"Výchozí výběr",fxCount:"Vybráno {n} z nejvýše 6.",srcFx:"kurzy",fxSt:"Kurzy měn",
   fxIntro:"Obrazovka Kurzy měn ukazuje, kolik stojí vybrané měny v domácí měně, a šipkou změnu proti předchozímu kurzu. Ve výchozím stavu je vypnutá, zapnete ji na záložce Obrazovky.",
   fxAutoHint:"Automaticky znamená: čeština – koruna, slovenština – euro, angličtina – měna země vybrané u výroby elektřiny (jinak euro).",
@@ -903,6 +920,7 @@ const D={
   crIntro:"The Crypto screen shows the price of the chosen coins in the same home currency as the rates (top of this tab), with an arrow for the change over 24 hours. It is off by default; switch it on in the Screens tab.",
   crKeyHint:"Without a key CoinGecko allows about 5 requests a minute per IP address; the device asks once every 10 minutes. A (free Demo) key only helps when several devices share one IP. The key is not part of the settings export.",
   crSrcHint:"Source: CoinGecko, an average over exchanges - an indicative price, not what a particular trade would get. When CoinGecko does not answer, the device tries again after 2, 4, 8, 16 and then every 30 minutes; the time at the top turns orange when the data is not fresh, and after 6 hours the prices go grey too.",
+  tabFlights:"Flight board",scrFlights:"Arrivals & departures",flightsHdr:"Arrivals & departures",flightsRows:"Rows in each section",flightsRowsHint:"The round display fits up to 8 arrivals and 8 departures. The board refreshes about once a minute.",
   tabFx:"Rates & Crypto",scrFx:"Exchange rates",fxHdr:"Exchange rates",fxHome:"Home currency",fxAuto:"Automatic",fxList:"Currencies shown",fxDefault:"Default selection",fxCount:"{n} selected, 6 at most.",srcFx:"exchange rates",fxSt:"Exchange rates",
   fxIntro:"The Exchange rates screen shows what the chosen currencies cost in your home currency, with an arrow for the change against the previous fixing. It is off by default; switch it on in the Screens tab.",
   fxAutoHint:"Automatic means: Czech - koruna, Slovak - euro, English - the currency of the country chosen for the generation mix (euro otherwise).",
@@ -1028,6 +1046,7 @@ const D={
   crIntro:"Obrazovka Kryptomeny ukazuje cenu vybraných mincí v rovnakej domácej mene ako kurzy (hore na tejto záložke) a šípkou zmenu za 24 hodín. V predvolenom stave je vypnutá, zapnete ju na záložke Obrazovky.",
   crKeyHint:"Bez kľúča CoinGecko povoľuje zhruba 5 dopytov za minútu na IP adresu, zariadenie sa pýta raz za 10 minút. Kľúč (bezplatný Demo) pomôže, len keď je za rovnakou IP viac zariadení. Kľúč sa do exportu nastavení neukladá.",
   crSrcHint:"Zdroj: CoinGecko, priemer z búrz – orientačná cena, nie cena konkrétneho nákupu. Keď CoinGecko neodpovedá, skúša to zariadenie znova o 2, 4, 8, 16 a potom každých 30 minút; čas hore zoranžovie, keď dáta nie sú čerstvé, a po 6 hodinách zošednú aj ceny.",
+  tabFlights:"Letový poriadok",scrFlights:"Prílety a odlety",flightsHdr:"Prílety a odlety",flightsRows:"Počet riadkov v každej sekcii",flightsRowsHint:"Na okrúhly displej sa zmestí najviac 8 príletov a 8 odletov. Obrazovka sa obnovuje približne každú minútu.",
   tabFx:"Kurzy & Krypto",scrFx:"Kurzy mien",fxHdr:"Kurzy mien",fxHome:"Domáca mena",fxAuto:"Automaticky",fxList:"Zobrazované meny",fxDefault:"Predvolený výber",fxCount:"Vybrané {n} z najviac 6.",srcFx:"kurzy",fxSt:"Kurzy mien",
   fxIntro:"Obrazovka Kurzy mien ukazuje, koľko stoja vybrané meny v domácej mene, a šípkou zmenu oproti predchádzajúcemu kurzu. V predvolenom stave je vypnutá, zapnete ju na záložke Obrazovky.",
   fxAutoHint:"Automaticky znamená: čeština – koruna, slovenčina – euro, angličtina – mena krajiny vybranej pri výrobe elektriny (inak euro).",
@@ -1119,7 +1138,8 @@ const TAB_VIS={
  tMeteo:()=>isOn("sMeteo")||isOn("stormOnly"),
  tEnergy:()=>isOn("sPrice")||isOn("sMix"),
  tPrint:()=>isOn("sPrint")||isOn("printOn"),
- tFx:()=>isOn("sFx")||isOn("sCrypto")};
+ tFx:()=>isOn("sFx")||isOn("sCrypto"),
+ tFlights:()=>isOn("sFlights")};
 function tabVis(){
  for(const id in TAB_VIS){
   const b=document.querySelector('#tabs button[data-tab="'+id+'"]');
@@ -1129,7 +1149,7 @@ function tabVis(){
  $("cardMix").classList.toggle("hide",!isOn("sMix"));
  $("cardCrypto").classList.toggle("hide",!isOn("sCrypto"));
 }
-["sClock","sPlanes","sMeteo","sPrice","sMix","sPrint","sFx","sCrypto","planeAlert","milAlert","stormOnly","printOn"]
+["sClock","sPlanes","sMeteo","sPrice","sMix","sPrint","sFx","sCrypto","sFlights","planeAlert","milAlert","stormOnly","printOn"]
  .forEach(id=>$(id).addEventListener("change",tabVis));
 
 // One timer: an older message's timeout must not wipe a newer message early.
@@ -1141,7 +1161,8 @@ function hexToRgb565(h){const r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3
  return ((r>>3)<<11)|((g>>2)<<5)|(b>>3);}
 
 const SCR=[["scrClock",0],["scrPlanes",1],["scrMeteo",2],["scrForecast",3],
-           ["scrPrice",4],["scrMix",5],["scrPrint",7],["scrFx",8],["scrCrypto",9],["settings",6]];
+           ["scrPrice",4],["scrMix",5],["scrPrint",7],["scrFx",8],["scrCrypto",9],
+           ["scrFlights",10],["settings",6]];
 function drawScrBtns(cur,enabled){
  $("scrBtns").innerHTML=SCR.map(([k,i])=>{
   const on=enabled?enabled[i]:true;
@@ -1213,7 +1234,7 @@ async function restartNow(){try{await fetch("/api/reboot",{method:"POST"});}catc
 function saveLoc(){const la=parseFloat($("lat").value),lo=parseFloat($("lon").value);
  if(isNaN(la)||isNaN(lo))return;autoSaveObj("loc",{lat:la,lon:lo});}
 ["lat","lon"].forEach(id=>$(id).addEventListener("change",saveLoc));
-const SCR_IDS={clock:"sClock",planes:"sPlanes",meteo:"sMeteo",forecast:"sForecast",price:"sPrice",mix:"sMix",print:"sPrint",fx:"sFx",crypto:"sCrypto"};
+const SCR_IDS={clock:"sClock",planes:"sPlanes",meteo:"sMeteo",forecast:"sForecast",price:"sPrice",mix:"sMix",print:"sPrint",fx:"sFx",crypto:"sCrypto",flights:"sFlights"};
 function saveScreens(){const o={};for(const k in SCR_IDS)o[k]=$(SCR_IDS[k]).checked;autoSaveObj("screens",{screens:o});}
 Object.values(SCR_IDS).forEach(id=>$(id).addEventListener("change",saveScreens));
 
@@ -1246,6 +1267,7 @@ const AUTO = [
  ["watch","change","watch",e=>e.value],
  ["autoRotate","change","autoRotate",e=>+e.value],
  ["dotsHide","change","dotsHide",e=>+e.value],
+ ["flightsRows","change","flightsRows",e=>+e.value],
  // The tariff fields change nothing but a multiplication, so they take effect
  // on the next redraw and do not need the Save button or a restart.
  ["priceFee","change","priceFee",e=>+e.value],
@@ -1362,6 +1384,7 @@ async function load(){
  $("sMeteo").checked=CFG.screens.meteo;$("sForecast").checked=CFG.screens.forecast;
  $("sPrice").checked=!!CFG.screens.price;$("sMix").checked=!!CFG.screens.mix;
  $("sPrint").checked=!!CFG.screens.print;$("sFx").checked=!!CFG.screens.fx;$("sCrypto").checked=!!CFG.screens.crypto;
+ $("sFlights").checked=!!CFG.screens.flights;$("flightsRows").value=String(CFG.flightsRows||5);
  fxFill();
  printFill();
  $("priceFee").value=CFG.priceFee||0;$("priceVat").value=CFG.priceVat||0;

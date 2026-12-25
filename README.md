@@ -19,6 +19,7 @@ ESP32-S3-Touch-LCD-2.1 a ESP32-S3-Touch-LCD-2.8C a nastavuje se z prohlížeče.
 | --- | --- | --- |
 | **Hodiny** | čas, datum, číslo týdne, svátek (CZ/SK), počasí s větrem a jeho směrem, vteřinový prstenec | Open-Meteo |
 | **Letadla** | letadla v okolí s ikonou podle typu, letiště, označení vojenských letadel, detail letu včetně trasy a celého názvu typu | adsb.fi, adsb.lol, adsbdb |
+| **Letový řád** | přílety a odlety na LKPR, 1–8 řádků v každé sekci | Letiště Praha |
 | **Meteoradar** | animovaná srážková situace | ČHMÚ, ČHMÚ masked nebo RainViewer |
 | **Předpověď** | nyní, +3 h, +6 h, dnes, zítra, pozítří a další dny, ovzduší a pyl | Open-Meteo |
 | **Cena elektřiny** | spotová cena na 24hodinovém ciferníku, dnes i zítra | OTE přes spotovaelektrina.cz |
@@ -36,6 +37,10 @@ Obě energetické obrazovky jsou ve výchozím stavu vypnuté (zapnou se ve
 webovém nastavení) a dokud jsou vypnuté, zařízení jejich data nestahuje.
 Zobrazená cena je **burzovní**, ne to, co platíte. Vlastní přirážku a DPH
 si lze doplnit na záložce Energie.
+
+Letový řád je také ve výchozím stavu vypnutý. Na jeho záložce lze nastavit
+1–8 řádků pro každou sekci (výchozí 5); každý směr se načítá přibližně jednou
+za minutu.
 
 ## Hardware
 
@@ -82,8 +87,8 @@ pruh s tlačítkem **Restartovat teď**; když ho nepoužijete, zařízení se
 restartuje samo 2 minuty po poslední takové změně. Vlastní tlačítka mají jen
 WiFi, uložené sítě, údaje tiskárny, klíč CoinGecko a heslo správce.
 
-**Každá obrazovka má svou záložku** (Hodiny, Letadla, Meteoradar, Energie,
-Tiskárna, Kurzy & Krypto), která je vidět jen se zapnutou obrazovkou.
+**Každá obrazovka má svou záložku** (Hodiny, Letadla, Letový řád, Meteoradar,
+Energie, Tiskárna, Kurzy & Krypto), která je vidět jen se zapnutou obrazovkou.
 Výjimkou jsou funkce, které fungují i s vypnutou obrazovkou: letadlo poblíž,
 meteoradar jen při bouřce a hlídání tiskárny. Záložka Displej má věci společné
 pro celý displej: jas, noční režim, vypnutí v noci a písmo.
@@ -340,6 +345,8 @@ Net.*                 sdílené HTTPS stahování
 Forecast.*            Open-Meteo: předpověď, slunce, ovzduší
 Energy.*              spotová cena elektřiny a mix výroby
 ADSB.* Route.*        letadla z adsb.fi a jejich trasy
+FlightBoard.*         přílety a odlety z Letiště Praha
+ScreenFlights.*       obrazovka letového řádu LKPR
 PlaneInfo.h           země registrace a provozovatel pro notifikace
 Notify.*              upozornění do mobilu (ntfy)
 Buzzer.*              pípání bzučákem
@@ -382,6 +389,7 @@ i na stavové stránce webu.
 Jen pro osobní nekomerční použití, respektujte podmínky poskytovatelů.
 
 **Letadla, registrace a typ:** [adsb.fi](https://adsb.fi) · **trasy:** [adsb.lol](https://adsb.lol), [adsbdb](https://www.adsbdb.com) ·
+**přílety a odlety:** [Letiště Praha](https://www.prg.aero) ·
 **srážky ČR:** [ČHMÚ](https://opendata.chmi.cz) ·
 **srážky svět:** [RainViewer](https://www.rainviewer.com) ·
 **počasí, ovzduší, geokódování:** [Open-Meteo](https://open-meteo.com) ·

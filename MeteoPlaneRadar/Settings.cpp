@@ -59,6 +59,7 @@ static uint8_t s_lang   = LANG_CZ;
 // 0.9.6: 16 bits - the low byte stays in "scrM", bit 8 and up in "scrM2".
 static uint16_t s_scrMask = (1 << SCREEN_CLOCK_I) | (1 << SCREEN_PLANES_I) |
                             (1 << SCREEN_METEO_I) | (1 << SCREEN_FORECAST_I);
+static uint8_t  s_flightsRows = 5;
 static uint16_t s_autoRot = 0;
 static uint8_t  s_dotsHide = 0;               // 0.9.1: seconds, 0 = always shown
 static uint8_t s_radarSrc = RADAR_SRC_AUTO;
@@ -199,6 +200,8 @@ void Settings_Begin() {
     if (s_lang >= LANG_N) s_lang = LANG_CZ;
     s_scrMask = (uint16_t)(prefs.getUChar("scrM", (uint8_t)s_scrMask) |
                            ((uint16_t)prefs.getUChar("scrM2", 0) << 8));
+    s_flightsRows = prefs.getUChar("flRows", 5);
+    if (s_flightsRows < 1 || s_flightsRows > 8) s_flightsRows = 5;
     // Cycling interval moved from minutes to seconds - see Settings.h. The old
     // key is converted exactly once, so an updated device keeps its setting.
     if (prefs.isKey("autoRS")) {
@@ -484,6 +487,15 @@ void Settings_SetScreenEnabled(uint8_t idx, bool on) {
   s_scrMask = next;
   putU8("scrM", (uint8_t)(s_scrMask & 0xFF));
   putU8("scrM2", (uint8_t)(s_scrMask >> 8));
+}
+
+uint8_t Settings_FlightsRows() { return s_flightsRows; }
+void Settings_SetFlightsRows(uint8_t rows) {
+  if (rows < 1) rows = 1;
+  if (rows > 8) rows = 8;
+  if (rows == s_flightsRows) return;
+  s_flightsRows = rows;
+  putU8("flRows", rows);
 }
 
 uint16_t Settings_AutoRotateSec() { return s_autoRot; }
@@ -1151,6 +1163,7 @@ void Settings_ToJson(JsonObject o) {
   o["onlyCallsign"] = s_onlyCs;
   o["squawkAlert"] = s_sqAlert;
   o["watch"] = s_watch;
+  o["flightsRows"] = s_flightsRows;
   o["hasPassword"] = Settings_HasAdminPassword();
   JsonObject scr = o["screens"].to<JsonObject>();
   scr["clock"]    = Settings_ScreenEnabled(SCREEN_CLOCK_I);
@@ -1162,6 +1175,7 @@ void Settings_ToJson(JsonObject o) {
   scr["print"]    = Settings_ScreenEnabled(SCREEN_PRINT_I);
   scr["fx"]       = Settings_ScreenEnabled(SCREEN_FX_I);
   scr["crypto"]   = Settings_ScreenEnabled(SCREEN_CRYPTO_I);
+  scr["flights"]  = Settings_ScreenEnabled(SCREEN_FLIGHTS_I);
 }
 
 bool Settings_FromJson(JsonObjectConst in) {
@@ -1233,6 +1247,7 @@ bool Settings_FromJson(JsonObjectConst in) {
     }
   });
   setIf("autoRotate",   [](JsonVariantConst v){ Settings_SetAutoRotateSec(v.as<uint16_t>()); });
+  setIf("flightsRows",  [](JsonVariantConst v){ Settings_SetFlightsRows(v.as<uint8_t>()); });
   setIf("dotsHide",     [](JsonVariantConst v){ Settings_SetDotsHideSec(v.as<uint8_t>()); });
   setIf("topBearing",   [](JsonVariantConst v){ Settings_SetTopBearing(v.as<uint16_t>()); });
   setIf("secStyle",     [](JsonVariantConst v){ Settings_SetSecondsStyle(v.as<uint8_t>()); });
@@ -1326,6 +1341,7 @@ bool Settings_FromJson(JsonObjectConst in) {
       { "print",    SCREEN_PRINT_I },
       { "fx",       SCREEN_FX_I },
       { "crypto",   SCREEN_CRYPTO_I },
+      { "flights",  SCREEN_FLIGHTS_I },
     };
     for (auto& m : M) {
       JsonVariantConst v = scr[m.key];

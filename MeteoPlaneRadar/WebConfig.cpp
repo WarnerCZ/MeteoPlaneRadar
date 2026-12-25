@@ -104,6 +104,7 @@ static const struct { const char* key; uint8_t idx; } SCR_KEYS[] = {
   { "clock",    SCREEN_CLOCK_I },  { "planes", SCREEN_PLANES_I }, { "meteo", SCREEN_METEO_I },
   { "forecast", SCREEN_FORECAST_I }, { "price", SCREEN_PRICE_I }, { "mix",   SCREEN_MIX_I },
   { "print",    SCREEN_PRINT_I },  { "fx",     SCREEN_FX_I },     { "crypto", SCREEN_CRYPTO_I },
+  { "flights",  SCREEN_FLIGHTS_I },
 };
 
 // Does anything held back differ from what the device runs with? Ticking a
@@ -436,7 +437,7 @@ static void handleWifiList() {
 // no password - it says nothing the screen does not already show to anyone in
 // the room. Off unless switched on in the web UI.
 static const char* const SCREEN_KEYS[SCREEN_N] = {
-  "clock", "planes", "meteo", "forecast", "price", "mix", "settings", "print", "fx", "crypto" };
+  "clock", "planes", "meteo", "forecast", "price", "mix", "settings", "print", "fx", "crypto", "flights" };
 
 static void handleHa() {
   if (!Settings_HaEnabled()) {

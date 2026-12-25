@@ -97,6 +97,8 @@ void    Settings_SetLanguage(uint8_t l);
 // idx is SCREEN_CLOCK_I .. SCREEN_FORECAST_I. Settings is always enabled.
 bool    Settings_ScreenEnabled(uint8_t idx);
 void    Settings_SetScreenEnabled(uint8_t idx, bool on);
+uint8_t Settings_FlightsRows();
+void    Settings_SetFlightsRows(uint8_t rows);
 // Automatic screen cycling, in SECONDS. 0 = off.
 //
 // This was minutes up to 0.6.0 and is stored under a NEW key, because
