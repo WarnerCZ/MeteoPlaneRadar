@@ -6,6 +6,14 @@ na webu a v sériovém výpisu.
 
 ---
 
+## [1.0.3.1]
+
+### Změněno
+
+- **Přílety a odlety**: barevné nadpisy s piktogramy letadel, větší písmo
+  terminálu a stavu a možnost jejich posouvání zprava doleva nebo vypnutí
+  posouvání ve webovém nastavení.
+
 ## [1.0.3]
 
 ### Změněno

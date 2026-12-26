@@ -33,23 +33,31 @@
 #define C_DEPARTURE_TITLE 0xFC60
 #define FLIGHT_SCROLL_MS 180UL
 #define FLIGHT_SCROLL_STEP 2
+#define FLIGHT_DETAILS_SIZE 2
 
 static uint32_t s_gen = 0xFFFFFFFF;
 static uint32_t s_scrollLast = 0;
 static uint32_t s_scrollPhase = 0;
+static bool s_scrollEnabled = true;
 
 void ScreenFlights_Enter() {
   s_gen = 0xFFFFFFFF;
   s_scrollLast = 0;
   s_scrollPhase = 0;
+  s_scrollEnabled = Settings_FlightsScroll();
 }
 
 bool ScreenFlights_Tick() {
   FlightBoard_Tick();
   bool redraw = false;
   if (FlightBoard_Gen() != s_gen) { s_gen = FlightBoard_Gen(); redraw = true; }
+  const bool scrollEnabled = Settings_FlightsScroll();
+  if (scrollEnabled != s_scrollEnabled) {
+    s_scrollEnabled = scrollEnabled;
+    redraw = true;
+  }
   const uint32_t now = millis();
-  if (now - s_scrollLast >= FLIGHT_SCROLL_MS) {
+  if (s_scrollEnabled && now - s_scrollLast >= FLIGHT_SCROLL_MS) {
     s_scrollLast = now;
     s_scrollPhase = (s_scrollPhase + FLIGHT_SCROLL_STEP) & 0x7FFFFFFFU;
     redraw = true;
@@ -105,16 +113,21 @@ static void drawColumn(const char* text, int x, int y, int maxWidth,
 }
 
 static void drawMarqueeColumn(const char* text, int x, int y, int maxWidth,
-                              uint16_t color) {
+                              uint16_t color, bool scroll) {
   if (!text || maxWidth <= 0) return;
 
-  gfx->fillRect(x, y - 1, maxWidth, 10, C_BLACK);
-  const int textWidth = Layout_TextW(text, 1);
+  gfx->fillRect(x, y - 1, maxWidth, 18, C_BLACK);
+  const int textWidth = Layout_TextW(text, FLIGHT_DETAILS_SIZE);
   if (textWidth <= maxWidth) {
-    gfx->setTextSize(1);
+    gfx->setTextSize(FLIGHT_DETAILS_SIZE);
     gfx->setTextColor(color);
     gfx->setCursor(x, y);
     gfx->print(text);
+    return;
+  }
+
+  if (!scroll) {
+    drawColumn(text, x, y, maxWidth, FLIGHT_DETAILS_SIZE, color);
     return;
   }
 
@@ -123,13 +136,13 @@ static void drawMarqueeColumn(const char* text, int x, int y, int maxWidth,
   const int right = x + maxWidth;
   int cursorX = right + 12 - phase;
 
-  gfx->setTextSize(1);
+  gfx->setTextSize(FLIGHT_DETAILS_SIZE);
   gfx->setTextColor(color);
   for (const char* p = text; *p; p++) {
     const char ch = *p;
     const int charWidth = AAText_Enabled()
-                          ? AAText_Width((const uint8_t*)&ch, 1, 1)
-                          : 6;
+                          ? AAText_Width((const uint8_t*)&ch, 1, FLIGHT_DETAILS_SIZE)
+                          : 6 * FLIGHT_DETAILS_SIZE;
     if (cursorX >= x && cursorX + charWidth <= right) {
       gfx->setCursor(cursorX, y);
       gfx->print(ch);
@@ -185,8 +198,9 @@ static void drawSection(const char* title, const FlightBoardFlight* flights,
                FLIGHT_DESTINATION_X - FLIGHT_NUMBER_X - 8, 2, C_WHITE);
     drawColumn(f.destination, FLIGHT_DESTINATION_X, y,
                FLIGHT_DETAILS_X - FLIGHT_DESTINATION_X - 6, 2, C_WHITE);
-    drawMarqueeColumn(details, FLIGHT_DETAILS_X, y + 4,
-                      right - FLIGHT_DETAILS_X, f.color);
+    drawMarqueeColumn(details, FLIGHT_DETAILS_X, y + 1,
+                      right - FLIGHT_DETAILS_X, f.color,
+                      Settings_FlightsScroll());
   }
 }
 

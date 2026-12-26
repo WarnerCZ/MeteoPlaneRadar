@@ -99,6 +99,8 @@ bool    Settings_ScreenEnabled(uint8_t idx);
 void    Settings_SetScreenEnabled(uint8_t idx, bool on);
 uint8_t Settings_FlightsRows();
 void    Settings_SetFlightsRows(uint8_t rows);
+bool    Settings_FlightsScroll();
+void    Settings_SetFlightsScroll(bool on);
 // Automatic screen cycling, in SECONDS. 0 = off.
 //
 // This was minutes up to 0.6.0 and is stored under a NEW key, because

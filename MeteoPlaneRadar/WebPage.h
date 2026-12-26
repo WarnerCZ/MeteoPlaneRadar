@@ -388,6 +388,7 @@ td:first-child{color:var(--mut);width:50%}
         <option value="4">4</option><option value="5">5</option><option value="6">6</option>
         <option value="7">7</option><option value="8">8</option>
       </select></div>
+    <label class="chk"><input type="checkbox" id="flightsScroll"><span data-i18n="flightsScroll">Posouvat terminál a stav</span></label>
     <p class="hint" data-i18n="flightsRowsHint">Na kulatý displej se vejde nejvýše 8 příletů a 8 odletů. Obrazovka se obnovuje přibližně každou minutu.</p>
   </div>
 </section>
@@ -795,7 +796,7 @@ const D={
   crIntro:"Obrazovka Kryptoměny ukazuje cenu vybraných mincí ve stejné domácí měně jako kurzy (nahoře na této záložce) a šipkou změnu za 24 hodin. Ve výchozím stavu je vypnutá, zapnete ji na záložce Obrazovky.",
   crKeyHint:"Bez klíče CoinGecko povoluje zhruba 5 dotazů za minutu na IP adresu, zařízení se ptá jednou za 10 minut. Klíč (bezplatný Demo) pomůže, jen když je za stejnou IP víc zařízení. Klíč se do exportu nastavení neukládá.",
   crSrcHint:"Zdroj: CoinGecko, průměr z burz – orientační cena, ne cena konkrétního nákupu. Když CoinGecko neodpovídá, zkouší to zařízení znovu za 2, 4, 8, 16 a pak každých 30 minut; čas nahoře zoranžoví, když data nejsou čerstvá, a po 6 hodinách zešednou i ceny.",
-  tabFlights:"Letový řád",scrFlights:"Přílety a odlety",flightsHdr:"Přílety a odlety",flightsRows:"Počet řádků v každé sekci",flightsRowsHint:"Na kulatý displej se vejde nejvýše 8 příletů a 8 odletů. Obrazovka se obnovuje přibližně každou minutu.",
+  tabFlights:"Letový řád",scrFlights:"Přílety a odlety",flightsHdr:"Přílety a odlety",flightsRows:"Počet řádků v každé sekci",flightsScroll:"Posouvat terminál a stav",flightsRowsHint:"Na kulatý displej se vejde nejvýše 8 příletů a 8 odletů. Obrazovka se obnovuje přibližně každou minutu.",
   tabFx:"Kurzy & Krypto",scrFx:"Kurzy měn",fxHdr:"Kurzy měn",fxHome:"Domácí měna",fxAuto:"Automaticky",fxList:"Zobrazované měny",fxDefault:"Výchozí výběr",fxCount:"Vybráno {n} z nejvýše 6.",srcFx:"kurzy",fxSt:"Kurzy měn",
   fxIntro:"Obrazovka Kurzy měn ukazuje, kolik stojí vybrané měny v domácí měně, a šipkou změnu proti předchozímu kurzu. Ve výchozím stavu je vypnutá, zapnete ji na záložce Obrazovky.",
   fxAutoHint:"Automaticky znamená: čeština – koruna, slovenština – euro, angličtina – měna země vybrané u výroby elektřiny (jinak euro).",
@@ -920,7 +921,7 @@ const D={
   crIntro:"The Crypto screen shows the price of the chosen coins in the same home currency as the rates (top of this tab), with an arrow for the change over 24 hours. It is off by default; switch it on in the Screens tab.",
   crKeyHint:"Without a key CoinGecko allows about 5 requests a minute per IP address; the device asks once every 10 minutes. A (free Demo) key only helps when several devices share one IP. The key is not part of the settings export.",
   crSrcHint:"Source: CoinGecko, an average over exchanges - an indicative price, not what a particular trade would get. When CoinGecko does not answer, the device tries again after 2, 4, 8, 16 and then every 30 minutes; the time at the top turns orange when the data is not fresh, and after 6 hours the prices go grey too.",
-  tabFlights:"Flight board",scrFlights:"Arrivals & departures",flightsHdr:"Arrivals & departures",flightsRows:"Rows in each section",flightsRowsHint:"The round display fits up to 8 arrivals and 8 departures. The board refreshes about once a minute.",
+  tabFlights:"Flight board",scrFlights:"Arrivals & departures",flightsHdr:"Arrivals & departures",flightsRows:"Rows in each section",flightsScroll:"Scroll terminal and status",flightsRowsHint:"The round display fits up to 8 arrivals and 8 departures. The board refreshes about once a minute.",
   tabFx:"Rates & Crypto",scrFx:"Exchange rates",fxHdr:"Exchange rates",fxHome:"Home currency",fxAuto:"Automatic",fxList:"Currencies shown",fxDefault:"Default selection",fxCount:"{n} selected, 6 at most.",srcFx:"exchange rates",fxSt:"Exchange rates",
   fxIntro:"The Exchange rates screen shows what the chosen currencies cost in your home currency, with an arrow for the change against the previous fixing. It is off by default; switch it on in the Screens tab.",
   fxAutoHint:"Automatic means: Czech - koruna, Slovak - euro, English - the currency of the country chosen for the generation mix (euro otherwise).",
@@ -1046,7 +1047,7 @@ const D={
   crIntro:"Obrazovka Kryptomeny ukazuje cenu vybraných mincí v rovnakej domácej mene ako kurzy (hore na tejto záložke) a šípkou zmenu za 24 hodín. V predvolenom stave je vypnutá, zapnete ju na záložke Obrazovky.",
   crKeyHint:"Bez kľúča CoinGecko povoľuje zhruba 5 dopytov za minútu na IP adresu, zariadenie sa pýta raz za 10 minút. Kľúč (bezplatný Demo) pomôže, len keď je za rovnakou IP viac zariadení. Kľúč sa do exportu nastavení neukladá.",
   crSrcHint:"Zdroj: CoinGecko, priemer z búrz – orientačná cena, nie cena konkrétneho nákupu. Keď CoinGecko neodpovedá, skúša to zariadenie znova o 2, 4, 8, 16 a potom každých 30 minút; čas hore zoranžovie, keď dáta nie sú čerstvé, a po 6 hodinách zošednú aj ceny.",
-  tabFlights:"Letový poriadok",scrFlights:"Prílety a odlety",flightsHdr:"Prílety a odlety",flightsRows:"Počet riadkov v každej sekcii",flightsRowsHint:"Na okrúhly displej sa zmestí najviac 8 príletov a 8 odletov. Obrazovka sa obnovuje približne každú minútu.",
+  tabFlights:"Letový poriadok",scrFlights:"Prílety a odlety",flightsHdr:"Prílety a odlety",flightsRows:"Počet riadkov v každej sekcii",flightsScroll:"Posúvať terminál a stav",flightsRowsHint:"Na okrúhly displej sa zmestí najviac 8 príletov a 8 odletov. Obrazovka sa obnovuje približne každú minútu.",
   tabFx:"Kurzy & Krypto",scrFx:"Kurzy mien",fxHdr:"Kurzy mien",fxHome:"Domáca mena",fxAuto:"Automaticky",fxList:"Zobrazované meny",fxDefault:"Predvolený výber",fxCount:"Vybrané {n} z najviac 6.",srcFx:"kurzy",fxSt:"Kurzy mien",
   fxIntro:"Obrazovka Kurzy mien ukazuje, koľko stoja vybrané meny v domácej mene, a šípkou zmenu oproti predchádzajúcemu kurzu. V predvolenom stave je vypnutá, zapnete ju na záložke Obrazovky.",
   fxAutoHint:"Automaticky znamená: čeština – koruna, slovenčina – euro, angličtina – mena krajiny vybranej pri výrobe elektriny (inak euro).",
@@ -1268,6 +1269,7 @@ const AUTO = [
  ["autoRotate","change","autoRotate",e=>+e.value],
  ["dotsHide","change","dotsHide",e=>+e.value],
  ["flightsRows","change","flightsRows",e=>+e.value],
+ ["flightsScroll","change","flightsScroll",e=>e.checked],
  // The tariff fields change nothing but a multiplication, so they take effect
  // on the next redraw and do not need the Save button or a restart.
  ["priceFee","change","priceFee",e=>+e.value],
@@ -1384,7 +1386,7 @@ async function load(){
  $("sMeteo").checked=CFG.screens.meteo;$("sForecast").checked=CFG.screens.forecast;
  $("sPrice").checked=!!CFG.screens.price;$("sMix").checked=!!CFG.screens.mix;
  $("sPrint").checked=!!CFG.screens.print;$("sFx").checked=!!CFG.screens.fx;$("sCrypto").checked=!!CFG.screens.crypto;
- $("sFlights").checked=!!CFG.screens.flights;$("flightsRows").value=String(CFG.flightsRows||5);
+ $("sFlights").checked=!!CFG.screens.flights;$("flightsRows").value=String(CFG.flightsRows||5);$("flightsScroll").checked=CFG.flightsScroll!==false;
  fxFill();
  printFill();
  $("priceFee").value=CFG.priceFee||0;$("priceVat").value=CFG.priceVat||0;
