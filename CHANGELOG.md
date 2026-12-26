@@ -6,6 +6,12 @@ na webu a v sériovém výpisu.
 
 ---
 
+## [1.0.3]
+
+### Změněno
+
+- **Přílety a odlety**: větší písmo a zarovnané sloupce.
+
 ## [1.0.2]
 
 ### Opraveno
